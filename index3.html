@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atish Pal | Portfolio</title>
+    <style>
+        /* SMOOTH SCROLLING */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* BODY & BACKGROUND */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: white;
+            /* High-quality dark tech background */
+            background: url("https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop") no-repeat center center fixed;
+            background-size: cover;
+            background-color: #050505;
+        }
+
+        /* OVERLAY FOR READABILITY */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.85) 100%);
+            z-index: -1;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        nav h2 { 
+            color: cyan; 
+            margin: 0; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav .links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav .links a:hover { color: cyan; }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        .hero span { color: cyan; }
+
+        .hero p {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* PROFILE PICTURE */
+        .profile img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid cyan;
+            margin-top: 30px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+            transition: 0.4s;
+        }
+        
+        .profile img:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        /* GLASS CARD COMPONENT */
+        .card {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.07);
+            margin: 40px auto;
+            padding: 40px;
+            max-width: 800px;
+            width: 85%;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: 0.3s ease;
+        }
+
+        .card:hover { 
+            transform: translateY(-10px); 
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 255, 255, 0.4);
+        }
+
+        .card h2 {
+            color: cyan;
+            margin-top: 0;
+            border-left: 5px solid cyan;
+            padding-left: 15px;
+        }
+
+        /* SKILLS BUTTONS */
+        .skill {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px 6px;
+            border: 1px solid cyan;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: default;
+        }
+
+        .skill:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 15px cyan;
+        }
+
+        /* PROJECT LIST */
+        .project-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .project-item::before {
+            content: "✔";
+            color: cyan;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        /* ACTION BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            margin: 15px 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #00ffff, #007bff);
+            color: white;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.7);
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #222;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 20px; }
+            nav .links { margin-top: 15px; }
+            nav .links a { margin: 0 10px; }
+            .hero h1 { font-size: 2.5rem; }
+            .card { width: 90%; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>Atish Pal</h2>
+    <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Hi, I'm <span>Atish Pal</span></h1>
+    <p>BSc IT Student • Web Developer • Tech Enthusiast</p>
+    <div class="profile">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Atish" alt="Atish Pal Profile">
+    </div>
+</section>
+
+<div id="about" class="card">
+    <h2>About Me</h2>
+    <p>I am a dedicated BSc IT student with a passion for building clean, functional, and modern web applications. I enjoy tackling complex logic in C++ and Java while bringing creative ideas to life with CSS and JavaScript.</p>
+</div>
+
+<div id="skills" class="card">
+    <h2>Skills & Technologies</h2>
+    <div class="skill">HTML5</div>
+    <div class="skill">CSS3</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">C++</div>
+    <div class="skill">Java</div>
+    <div class="skill">SQL</div>
+</div>
+
+<div id="projects" class="card">
+    <h2>Top Projects</h2>
+    <div class="project-item"><strong>Portfolio Website:</strong> Responsive site using Glassmorphism.</div>
+    <div class="project-item"><strong>Online Banking System:</strong> Console-based Java application with secure login.</div>
+    <div class="project-item"><strong>Student Management:</strong> Data structure project for managing academic records.</div>
+</div>
+
+<div id="contact" class="card" style="text-align: center;">
+    <h2>Get In Touch</h2>
+    <p>Always open to discussing new projects or tech opportunities.</p>
+    <p style="font-size: 1.2rem; margin: 20px 0;">Email: <span style="color: cyan; font-weight: bold;">atishpal@gmail.com</span></p>
+    
+    <a href="https://github.com" target="_blank" class="btn">GitHub</a>
+    <a href="https://instagram.com" target="_blank" class="btn">Instagram</a>
+</div>
+
+<footer>
+    &copy; 2026 Atish Pal | Designed with Passion for Technology
+</footer>
+
+</body>
+</html>
